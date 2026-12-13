@@ -1,0 +1,11 @@
+const fs=require('fs');
+const p='C:/Users/USER/OneDrive/Desktop/MTAA/lib/main.dart';
+let s=fs.readFileSync(p,'utf8');
+const bad=','+String.fromCharCode(96)+'r'+String.fromCharCode(96)+'n';
+if(!s.includes(bad+'                            trailing: mine')) throw new Error('bad newline token not found');
+s=s.replace(bad+'                            trailing: mine', ',\n                            trailing: mine');
+s=s.replace('),                          else if (type ==', '),\n                          else if (type ==');
+s=s.replace(/\n\s+\),(?=\s*\n\s*if \(\(st\['caption'\])/, '');
+s=s.replace('child: const Icon(Icons.link, size: 48, color: purple)', 'child: Icon(Icons.link, size: 48, color: purple)');
+fs.writeFileSync(p,s,'utf8');
+console.log('repaired main.dart layout');

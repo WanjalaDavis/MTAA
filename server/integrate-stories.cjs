@@ -1,0 +1,11 @@
+const fs=require('fs');
+const p='C:\\Users\\USER\\OneDrive\\Desktop\\MTAA\\server\\src\\server.js';
+let s=fs.readFileSync(p,'utf8');
+const start=s.indexOf("app.post('/api/stories',auth");
+const end=s.indexOf("app.get('/api/calls',auth",start);
+if(start<0||end<0) throw new Error('Could not locate existing story routes');
+s=s.slice(0,start)+s.slice(end);
+const marker="server.listen(port,()=>console.log('MTAA API listening on '+port));";
+if(!s.includes(marker)) throw new Error('Could not locate server startup');
+s=s.replace(marker,"require('./stories')(app,{query,io,auth});"+marker);
+fs.writeFileSync(p,s,'utf8'); console.log('Story routes integrated');

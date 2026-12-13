@@ -1,0 +1,3 @@
+require('dotenv').config();
+const mysql=require('mysql2/promise');
+(async()=>{const db=await mysql.createConnection({host:process.env.DB_HOST||'127.0.0.1',port:+(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',database:process.env.DB_NAME});try{await db.execute('INSERT INTO users(full_name,phone,email,phone_verified,email_verified) VALUES(?,?,?,?,?) ON DUPLICATE KEY UPDATE full_name=VALUES(full_name),phone_verified=TRUE,email_verified=TRUE',['Login Smoke User','+254700000106','login.smoke@mtaa.invalid',true,true]);console.log('LOGIN_SMOKE_USER_READY');}finally{await db.end();}})().catch(e=>{console.error(e.message);process.exit(1);});

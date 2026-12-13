@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "414862127104",
+    "project_id": "mtaa-messaging-2026",
+    "storage_bucket": "mtaa-messaging-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:414862127104:android:0007ba24703a0bf71ce8e5",
+        "android_client_info": {
+          "package_name": "com.mtaa.mtaa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlLCrmOC_YAaO3lw-X6f35X4cVKpMx7cU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

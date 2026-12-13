@@ -1,0 +1,38 @@
+﻿name: mtaa
+description: "MTAA Android Messaging Application"
+publish_to: 'none'
+version: 1.0.0+4009
+environment:
+  sdk: ^3.13.3
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  shared_preferences: 2.3.5
+  socket_io_client: ^3.1.2
+  image_picker: ^1.2.4
+  file_picker: ^13.6.1
+  audioplayers: ^6.8.1
+  http: ^1.7.0
+  flutter_webrtc: ^1.7.0
+  record: ^7.2.0
+  path_provider: ^2.1.6
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  permission_handler: 12.0.1
+  photo_manager: ^3.7.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: MtaaSans
+      fonts:
+        - asset: assets/fonts/MtaaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/MtaaSans-Bold.ttf
+          weight: 700
+
+
